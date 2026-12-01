@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коммерческое предложение — Где паллет</title>
+<style>
+  :root{
+    --ink:#14161a;
+    --ink-2:#2b3038;
+    --muted:#6b7280;
+    --line:#e3e5e9;
+    --bg:#ffffff;
+    --bg-soft:#f6f5f2;
+    --accent:#b4552d;
+    --accent-soft:#f3e6df;
+    --dark:#141618;
+    --dark-2:#1d2024;
+    --ok:#2f6b4f;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(20,22,26,.06),0 8px 28px rgba(20,22,26,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg-soft);
+    line-height:1.55;
+    font-size:16px;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(180,85,45,.30), transparent 60%),
+      radial-gradient(600px 300px at 10% 110%, rgba(180,85,45,.14), transparent 60%),
+      var(--dark);
+    color:#fff;
+    padding:64px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+    pointer-events:none;
+  }
+  .cover .wrap{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:#e8b39a;font-weight:600;margin-bottom:22px;
+    border:1px solid rgba(232,179,154,.34);
+    padding:6px 12px;border-radius:100px;
+  }
+  .cover h1{
+    margin:0 0 18px;
+    font-size:clamp(30px,4.6vw,52px);
+    line-height:1.08;
+    letter-spacing:-.02em;
+    font-weight:800;
+    max-width:18ch;
+  }
+  .cover h1 em{font-style:normal;color:#e8b39a}
+  .cover .lead{
+    color:#c7ccd4;font-size:clamp(15px,1.7vw,18px);
+    max-width:62ch;margin:0 0 34px;
+  }
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:10px 34px;
+    border-top:1px solid rgba(255,255,255,.12);
+    padding-top:22px;font-size:14px;color:#9aa1ab;
+  }
+  .meta-row b{color:#fff;font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:56px 0}
+  section.tight{padding:44px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .sec-num{
+    font-size:12px;font-weight:700;letter-spacing:.14em;
+    color:var(--accent);white-space:nowrap;
+  }
+  .sec-head h2{
+    margin:0;font-size:clamp(21px,2.6vw,28px);
+    letter-spacing:-.01em;font-weight:750;line-height:1.2;
+  }
+  .sec-sub{color:var(--muted);margin:-14px 0 26px;max-width:72ch;font-size:15px}
+
+  /* ---------- CARDS: values ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:var(--bg);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);
+  }
+  .card .ico{
+    width:38px;height:38px;border-radius:10px;
+    background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:14px;
+  }
+  .card .ico svg{width:20px;height:20px}
+  .card h3{margin:0 0 8px;font-size:16px;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    background:var(--bg);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  }
+  .step{
+    padding:24px 22px;position:relative;
+  }
+  .step+.step{border-left:1px solid var(--line)}
+  .step .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:8px;
+    background:var(--ink);color:#fff;font-size:13px;font-weight:700;
+    margin-bottom:12px;
+  }
+  .step h4{margin:0 0 6px;font-size:15px;font-weight:700}
+  .step p{margin:0;font-size:13.5px;color:var(--muted)}
+  .step.ours{background:linear-gradient(180deg,#fdf8f5,#fff)}
+
+  /* ---------- DASHBOARD ---------- */
+  .dash{
+    background:var(--dark);border-radius:20px;padding:34px;
+    color:#fff;box-shadow:0 20px 50px rgba(20,22,26,.18);
+  }
+  .dash-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    gap:20px;flex-wrap:wrap;margin-bottom:26px;
+  }
+  .dash-top h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .dash-top span{font-size:13px;color:#8d949e}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{
+    background:var(--dark-2);border:1px solid rgba(255,255,255,.07);
+    border-radius:12px;padding:18px 16px;
+  }
+  .kpi .v{font-size:clamp(21px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .kpi .v small{font-size:14px;font-weight:600;color:#a8aeb7;letter-spacing:0}
+  .kpi .l{font-size:12px;color:#8d949e;margin-top:8px;line-height:1.35}
+
+  /* ---------- SORT BAR ---------- */
+  .sorts{margin-top:28px}
+  .sorts-h{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:13px;color:#8d949e;margin-bottom:10px;
+  }
+  .bar{display:flex;height:52px;border-radius:10px;overflow:hidden}
+  .bar div{
+    display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:700;color:#fff;
+    position:relative;transition:filter .18s;
+  }
+  .bar div:hover{filter:brightness(1.12)}
+  .b1{width:54%;background:#b4552d}
+  .b2{width:6%;background:#d98a63;font-size:11px}
+  .b3{width:20%;background:#7d8794}
+  .b4{width:20%;background:#3f4752}
+  .legend{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;
+    font-size:13px;color:#c7ccd4;
+  }
+  .legend div{display:flex;gap:8px;align-items:flex-start}
+  .dot{width:9px;height:9px;border-radius:3px;flex:0 0 9px;margin-top:6px}
+  .legend b{display:block;color:#fff;font-weight:650}
+  .legend span{color:#8d949e;font-size:12px}
+
+  /* ---------- CAPACITY POTENTIAL ---------- */
+  .potential{
+    margin-top:22px;border-radius:14px;padding:24px 26px;
+    background:linear-gradient(135deg,rgba(180,85,45,.16),rgba(180,85,45,.05));
+    border:1px solid rgba(232,179,154,.28);
+  }
+  .potential .ph{
+    display:flex;align-items:center;gap:10px;margin-bottom:10px;
+    font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:#e8b39a;
+  }
+  .potential .ph svg{width:17px;height:17px}
+  .potential p{margin:0;color:#c7ccd4;font-size:14.5px;max-width:86ch}
+  .potential p+p{margin-top:10px}
+  .potential b{color:#fff;font-weight:650}
+
+  /* ---------- SEASONS ---------- */
+  .seasons{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .season{
+    border-radius:var(--radius);padding:26px;border:1px solid var(--line);
+    background:#fff;box-shadow:var(--shadow);
+  }
+  .season.high{border-color:#e2c4b5;background:linear-gradient(180deg,#fdf7f3,#fff)}
+  .season .tag{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;padding:5px 10px;border-radius:100px;margin-bottom:14px;
+  }
+  .season.low .tag{background:#eef0f3;color:#4b5563}
+  .season.high .tag{background:var(--accent);color:#fff}
+  .season h3{margin:0 0 4px;font-size:18px;font-weight:750}
+  .season .period{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .season ul{margin:0;padding:0;list-style:none}
+  .season li{
+    display:flex;gap:10px;padding:9px 0;font-size:14px;
+    border-top:1px solid var(--line);
+  }
+  .season li:first-child{border-top:0}
+  .season li b{flex:0 0 46%;font-weight:600;color:var(--ink-2)}
+  .season li span{color:var(--muted)}
+
+  /* ---------- TABLE ---------- */
+  .tbl-wrap{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line)}
+  th{
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;background:#fafafa;
+  }
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--ink-2);width:52%}
+  td.val{font-variant-numeric:tabular-nums}
+  .accent-txt{color:var(--accent);font-weight:750}
+
+  /* ---------- COMPARE (current vs new) ---------- */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:0;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);}
+  .cmp{padding:28px 26px}
+  .cmp+.cmp{border-left:1px solid var(--line)}
+  .cmp.now{background:#fafafa}
+  .cmp.new{background:linear-gradient(180deg,#fdf7f3,#fff)}
+  .cmp .lbl{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;padding:5px 10px;border-radius:100px;margin-bottom:16px;
+  }
+  .cmp.now .lbl{background:#e9ebee;color:#4b5563}
+  .cmp.new .lbl{background:var(--accent);color:#fff}
+  .cmp .big{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  .cmp.new .big{color:var(--accent)}
+  .cmp .sub{font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:18px}
+  .cmp ul{margin:0;padding:0;list-style:none;font-size:14px}
+  .cmp li{display:flex;gap:9px;padding:7px 0;color:#4b5563;border-top:1px solid var(--line)}
+  .cmp li:first-child{border-top:0}
+  .cmp li svg{width:15px;height:15px;flex:0 0 15px;margin-top:4px}
+  .cmp.now li svg{color:#9aa1ab}
+  .cmp.new li svg{color:var(--ok)}
+  .delta{
+    margin-top:16px;border-radius:12px;padding:18px 22px;
+    background:var(--dark);color:#fff;display:flex;
+    flex-wrap:wrap;align-items:center;gap:12px 30px;font-size:14.5px;
+  }
+  .delta b{color:#e8b39a;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .delta span{color:#a8aeb7;font-size:13px}
+
+  /* ---------- BUYOUT (accent block) ---------- */
+  .buyout{
+    background:#fff;border:2px solid var(--accent);border-radius:18px;
+    padding:32px;box-shadow:0 12px 40px rgba(180,85,45,.10);
+  }
+  .buyout .badge{
+    display:inline-block;background:var(--accent);color:#fff;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 12px;border-radius:100px;margin-bottom:16px;
+  }
+  .buyout h3{margin:0 0 10px;font-size:22px;font-weight:750;letter-spacing:-.01em}
+  .buyout>p{margin:0 0 24px;color:var(--muted);max-width:78ch;font-size:15px}
+  .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .cols-2 h4{margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.02em}
+  .cols-2 ol,.cols-2 ul{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink-2)}
+  .cols-2 li{margin-bottom:8px;color:#4b5563}
+  .order{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .order .o{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--bg-soft);border-radius:10px;padding:12px 14px;font-size:14px;
+  }
+  .order .o i{
+    font-style:normal;flex:0 0 22px;height:22px;border-radius:6px;
+    background:var(--ink);color:#fff;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+
+  /* ---------- NEXT STEPS ---------- */
+  .steps-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+  .ns{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .ns .big{
+    font-size:26px;font-weight:800;color:var(--accent);
+    letter-spacing:-.03em;line-height:1;margin-bottom:10px;
+  }
+  .ns p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+  /* ---------- CONTACTS ---------- */
+  .contacts{
+    background:var(--dark);color:#fff;border-radius:16px;padding:30px;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px 44px;
+  }
+  .contacts .ci span{
+    display:block;color:#8d949e;font-size:12px;margin-bottom:5px;
+    letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+  }
+  .contacts .ci div,.contacts .ci a{
+    color:#fff;font-size:15.5px;font-weight:600;text-decoration:none;line-height:1.45;
+  }
+  .contacts .ci a{border-bottom:1px solid rgba(232,179,154,.5);padding-bottom:2px}
+  .contacts .ci a:hover{color:#e8b39a;border-color:#e8b39a}
+  .contacts .ci small{display:block;color:#8d949e;font-size:13px;font-weight:400;margin-top:2px}
+  .contacts .map-row{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+  .contacts .map-row a{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:650;font-size:14.5px;padding:11px 20px;border-radius:10px;
+    transition:filter .18s;
+  }
+  .contacts .map-row a:hover{filter:brightness(1.1)}
+  .contacts .map-row a svg{width:17px;height:17px}
+
+  .note{
+    font-size:12.5px;color:var(--muted);margin-top:14px;
+    padding-left:14px;border-left:2px solid var(--line);
+  }
+  footer{padding:34px 0 50px;color:var(--muted);font-size:12.5px;text-align:center}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr 1fr}
+    .step:nth-child(3){border-left:0}
+    .step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}
+    .seasons{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+    .cmp+.cmp{border-left:0;border-top:1px solid var(--line)}
+    .cols-2{grid-template-columns:1fr}
+    .steps-3{grid-template-columns:1fr}
+    .legend{grid-template-columns:1fr 1fr}
+    .contacts{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .kpis{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr}
+    .step+.step{border-left:0;border-top:1px solid var(--line)}
+    .bar{height:44px}
+    .b2{font-size:0}
+    .cover{padding:44px 0 40px}
+    section{padding:40px 0}
+    .dash{padding:22px}
+    .buyout{padding:22px}
+    .contacts{padding:22px}
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .cover{background:#fff !important;color:#000;padding:0 0 24px;border-bottom:2px solid #000}
+    .cover::after{display:none}
+    .cover h1,.cover .lead,.meta-row,.meta-row b{color:#000 !important}
+    .eyebrow{color:#000;border-color:#999}
+    .dash{background:#fff !important;color:#000;border:1px solid #bbb;box-shadow:none}
+    .dash-top h3,.kpi .v,.legend b,.potential b{color:#000 !important}
+    .dash-top span,.kpi .l,.legend span,.sorts-h,.potential p{color:#444 !important}
+    .kpi{background:#fff;border:1px solid #ccc}
+    .potential{background:#f4f4f4;border:1px solid #bbb}
+    .potential .ph{color:#000}
+    .delta{background:#fff;color:#000;border:1px solid #bbb}
+    .delta b{color:#000}
+    .delta span{color:#444}
+    .contacts{background:#fff;color:#000;border:1px solid #bbb}
+    .contacts .ci span{color:#555}
+    .contacts .ci div,.contacts .ci a{color:#000}
+    .contacts .map-row a{background:#fff;color:#000;border:1px solid #999}
+    section{padding:22px 0;break-inside:avoid}
+    .card,.season,.tbl-wrap,.buyout,.ns,.process,.compare{box-shadow:none}
+    .step.ours{background:#fff}
+    .bar div{color:#000 !important;border-right:1px solid #999}
+    .b1{background:#ddd}.b2{background:#eee}.b3{background:#ccc}.b4{background:#bbb}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<header class="cover">
+  <div class="wrap">
+    <span class="eyebrow">Коммерческое предложение · декабрь 2026</span>
+    <h1>Переработка и хранение<br>поддонов <em>под ключ</em></h1>
+    <p class="lead">
+      Мы принимаем несортированный микс с распределительных центров, перерабатываем его
+      в готовую сортовую продукцию и организуем сезонное хранение. Вы получаете товар,
+      готовый к отгрузке, без собственного производства и склада.
+    </p>
+    <div class="meta-row">
+      <div>Кому: <b>компания «МегаТара»</b></div>
+      <div>От кого: <b>компания «Где паллет»</b></div>
+      <div>Тема: <b>переработка, хранение, сбыт</b></div>
+      <div>НДС: <b>22%, ОСНО, полный пакет УПД</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 СУТЬ ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Суть партнёрства</h2></div>
+    <p class="sec-sub">Три вещи, которые мы берём на себя, и три вещи, которые остаются у вас.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21V12h6v9"/></svg></div>
+        <h3>Производственная база</h3>
+        <p>Закрытый ангар и охраняемая открытая площадка. Приёмка, ремонт, сортировка, увязка, отгрузка — на одной территории.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Полный цикл обработки</h3>
+        <p>Входной контроль, замена повреждённых элементов, калибровка по сортам с выделением евро поддона, крепёж и пакетирование.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <h3>Сезонная защита</h3>
+        <p>Зимой не продаём сырьё по ценам спада — накапливаем и перерабатываем. К весне у вас готовая товарная партия.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 ПРОЦЕСС ================= -->
+<section class="tight" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Как устроен процесс</h2></div>
+    <p class="sec-sub">Четыре шага от микса на РЦ до готового товара. Шаги 2 и 3 — наша зона ответственности.</p>
+
+    <div class="process">
+      <div class="step">
+        <span class="n">1</span>
+        <h4>Микс с РЦ</h4>
+        <p>Вы закупаете несортированный микс и организуете доставку на нашу площадку.</p>
+      </div>
+      <div class="step ours">
+        <span class="n">2</span>
+        <h4>Переработка</h4>
+        <p>Ремонт, сортировка, калибровка, увязка. Выход — четыре товарные позиции.</p>
+      </div>
+      <div class="step ours">
+        <span class="n">3</span>
+        <h4>Хранение</h4>
+        <p>Сезонное ответственное хранение на открытой площадке либо оперативное накопление.</p>
+      </div>
+      <div class="step">
+        <span class="n">4</span>
+        <h4>Сбыт</h4>
+        <p>Вы продаёте самостоятельно или передаёте часть объёма нам для реализации.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 ДАШБОРД ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Мощности и структура выхода</h2></div>
+    <p class="sec-sub">Основные параметры программы. Все ставки указаны без НДС; с НДС 22% — в разделе условий.</p>
+
+    <div class="dash">
+      <div class="dash-top">
+        <h3>Производственная программа</h3>
+        <span>базовая партия · 1 месяц</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="v">25&nbsp;000 <small>шт./мес</small></div>
+          <div class="l">Объём переработки на одной площадке</div>
+        </div>
+        <div class="kpi">
+          <div class="v">80 <small>₽/шт</small></div>
+          <div class="l">Ставка переработки, без НДС</div>
+        </div>
+        <div class="kpi">
+          <div class="v">12,30 <small>₽/мес</small></div>
+          <div class="l">Хранение за поддон, без НДС</div>
+        </div>
+        <div class="kpi">
+          <div class="v">3 <small>мес</small></div>
+          <div class="l">Период сезонного хранения</div>
+        </div>
+      </div>
+
+      <div class="sorts">
+        <div class="sorts-h">
+          <span>Сортовой выход готовой продукции</span>
+          <span>25 000 шт. = 100%</span>
+        </div>
+        <div class="bar">
+          <div class="b1">54%</div>
+          <div class="b2">6%</div>
+          <div class="b3">20%</div>
+          <div class="b4">20%</div>
+        </div>
+        <div class="legend">
+          <div><span class="dot" style="background:#b4552d"></span><div><b>1 сорт</b><span>13 500 шт.</span></div></div>
+          <div><span class="dot" style="background:#d98a63"></span><div><b>Евро поддон</b><span>1 500 шт.</span></div></div>
+          <div><span class="dot" style="background:#7d8794"></span><div><b>2 сорт</b><span>5 000 шт.</span></div></div>
+          <div><span class="dot" style="background:#3f4752"></span><div><b>Облегчённый</b><span>5 000 шт.</span></div></div>
+        </div>
+      </div>
+
+      <div class="potential">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M21 9l-6-6-4 4-3-3-5 5"/><path d="M21 3v6h-6"/></svg>
+          Потенциал масштабирования
+        </div>
+        <p>
+          Приведённые <b>25 000 шт. в месяц</b> — объём одной площадки. Модель производственная,
+          а не складская: мощности наращиваются открытием новых площадок по той же технологии
+          и с тем же регламентом качества.
+        </p>
+        <p>
+          Мы готовы <b>обеспечить переработку всего объёма, который «МегаТара» выкупает с распределительных
+          центров</b> — с поэтапным вводом площадок под ваш фактический поток. Для этого нам нужен
+          ваш текущий и планируемый объём, чтобы рассчитать график развёртывания и ставку
+          на масштабе.
+        </p>
+      </div>
+    </div>
+
+    <p class="note">Евро поддон выделяется при сортировке из общего потока как премиальная категория с отдельной маркировкой.</p>
+  </div>
+</section>
+
+<!-- ================= 04 СРАВНЕНИЕ С ТЕКУЩЕЙ МОДЕЛЬЮ ================= -->
+<section class="tight" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Что меняется по сравнению с текущей моделью</h2></div>
+    <p class="sec-sub">Сегодня микс уходит с РЦ без переработки. Ниже — что происходит с тем же поддоном, если его обработать.</p>
+
+    <div class="compare">
+      <div class="cmp now">
+        <span class="lbl">Сейчас</span>
+        <div class="big">245,90 ₽</div>
+        <div class="sub">за поддон микса, без НДС · при продаже по 300 ₽ с НДС</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>Микс продаётся как есть, без обработки</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>Стоимость определяется рынком на несортированное сырьё</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>Зимой цена падает вместе с рынком микса</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg><span>Добавленная стоимость остаётся у покупателя</span></li>
+        </ul>
+      </div>
+
+      <div class="cmp new">
+        <span class="lbl">С переработкой</span>
+        <div class="big">332,38 ₽</div>
+        <div class="sub">средневзвешенная выручка с поддона микса, без НДС</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Четыре товарные позиции вместо одного микса</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>1 сорт и евро поддон продаются по премиальным ценам</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Зимой объём накапливается, а не продаётся по спаду</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Добавленная стоимость остаётся у вас</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="delta">
+      <div><b>+86,48 ₽</b> <span>прирост выручки с каждого поддона микса</span></div>
+      <div><b>+35%</b> <span>к выручке от текущей модели</span></div>
+      <div><b>−80 ₽</b> <span>ставка переработки, без НДС</span></div>
+    </div>
+
+    <p class="note">
+      Расчёт по базовой партии 25 000 шт.: выручка от продажи готовой продукции по сортовым ценам
+      минус выручка от продажи того же объёма микса по 300 ₽ с НДС. Ставка переработки
+      из прироста не вычтена — она указана отдельной строкой как затратная часть.
+    </p>
+  </div>
+</section>
+
+<!-- ================= 05 СЕЗОНЫ ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Два сезона — две модели работы</h2></div>
+    <p class="sec-sub">Параметры программы не меняются, меняется характер операций и логика сбыта.</p>
+
+    <div class="seasons">
+      <div class="season low">
+        <span class="tag">Низкий сезон</span>
+        <h3>Январь — март</h3>
+        <div class="period">Накопление и подготовка к пику</div>
+        <ul>
+          <li><b>Рынок</b><span>спад оптовых цен, избыток сырья на РЦ</span></li>
+          <li><b>Основной процесс</b><span>сортировка, ремонт, формирование запаса</span></li>
+          <li><b>Хранение</b><span>сезонное, 3 месяца на открытой площадке</span></li>
+          <li><b>Объём</b><span>25 000 шт. за программу накопления</span></li>
+          <li><b>Сбыт</b><span>аккумулирование партии к весеннему пику</span></li>
+        </ul>
+      </div>
+
+      <div class="season high">
+        <span class="tag">Высокий сезон</span>
+        <h3>Апрель — декабрь</h3>
+        <div class="period">Ритмичный конвейер и отгрузки</div>
+        <ul>
+          <li><b>Рынок</b><span>пиковый спрос промышленности и ритейла</span></li>
+          <li><b>Основной процесс</b><span>сквозная переработка и отгрузка</span></li>
+          <li><b>Хранение</b><span>оперативное межоперационное накопление</span></li>
+          <li><b>Объём</b><span>25 000 шт. в месяц</span></li>
+          <li><b>Сбыт</b><span>ваша реализация плюс выкуп части объёма нами</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 УСЛОВИЯ ================= -->
+<section class="tight" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Условия сотрудничества</h2></div>
+    <p class="sec-sub">Базовые параметры программы. Ставки без НДС и с НДС 22% указаны рядом.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Параметр</th><th>Условие</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ставка переработки</td><td class="val"><span class="accent-txt">80,00 ₽/шт.</span> без НДС · 97,60 ₽ с НДС</td></tr>
+          <tr><td>Ставка сезонного хранения</td><td class="val"><span class="accent-txt">12,30 ₽/шт./мес.</span> без НДС · 15,00 ₽ с НДС</td></tr>
+          <tr><td>Период сезонного хранения</td><td class="val">3 месяца (январь — март)</td></tr>
+          <tr><td>Объём одной площадки</td><td class="val">25 000 шт./мес, с масштабированием открытием новых площадок</td></tr>
+          <tr><td>Сортовой выход</td><td class="val">1 сорт 54% · евро 6% · 2 сорт 20% · облегчённый 20%</td></tr>
+          <tr><td>Срок комплектации и отгрузки</td><td class="val">до 5 рабочих дней с даты заявки</td></tr>
+          <tr><td>Логистика</td><td class="val">вывоз вашим транспортом либо доставка силами «Где паллет»</td></tr>
+          <tr><td>Налоговый режим</td><td class="val">ОСНО, НДС 22%, полный пакет УПД</td></tr>
+          <tr><td>Расчётная база для услуг</td><td class="val">акты и УПД по факту выполненных объёмов</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Ставки фиксируются на срок действия договора и индексируются только по согласованию сторон.</p>
+  </div>
+</section>
+
+<!-- ================= 07 ВЫКУП ================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Выкуп готовой продукции</h2></div>
+
+    <div class="buyout">
+      <span class="badge">Второй этап переговоров</span>
+      <h3>Цена выкупа обсуждается отдельно</h3>
+      <p>
+        Мы готовы выкупать часть готовой продукции и реализовывать её через собственный отдел продаж.
+        Цену выкупа в предложении мы сознательно не фиксируем: она зависит от вашей закупочной цены
+        на микс и стоимости логистики — данных, которыми располагаете вы. Обсуждать её имеет смысл
+        только после согласования остальных параметров и раскрытия этой информации. Такой разговор
+        строится уже в партнёрских отношениях, а не с позиции догадок.
+      </p>
+
+      <div class="cols-2">
+        <div>
+          <h4>Состав затрат, подлежащих возмещению</h4>
+          <ul>
+            <li>закупка микса на РЦ — УПД, ТОРГ-12, платёжные документы</li>
+            <li>транспорт РЦ → площадка — транспортные накладные и акты</li>
+            <li>услуга переработки — наши УПД</li>
+            <li>хранение, если применимо — наши УПД</li>
+          </ul>
+          <h4 style="margin-top:20px">Формула</h4>
+          <p style="margin:0;font-size:14.5px;color:#4b5563">
+            Подтверждённые затраты плюс премия, согласованная сторонами. Размер премии
+            фиксируется в договоре и может привязываться к объёму, сорту или сезону.
+          </p>
+        </div>
+
+        <div>
+          <h4>Порядок согласования</h4>
+          <div class="order">
+            <div class="o"><i>1</i><span>Вы принимаете решение по переработке и хранению</span></div>
+            <div class="o"><i>2</i><span>В партнёрском режиме раскрываете закупочную цену микса и стоимость логистики</span></div>
+            <div class="o"><i>3</i><span>Совместно рассчитываем экономику по сортам и согласуем формулу выкупа</span></div>
+            <div class="o"><i>4</i><span>Условия выкупа фиксируются отдельным приложением к договору</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cols-2" style="margin-top:26px">
+        <div>
+          <h4>Что гарантируем независимо от цены</h4>
+          <ul>
+            <li>гарантированный канал сбыта для выкупленной части с момента запуска</li>
+            <li>прямые конечные клиенты — не выбрасываем объём на открытый рынок</li>
+            <li>свобода продавать самостоятельно любую долю объёма</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Что вы получаете от выкупа</h4>
+          <ul>
+            <li>возврат вложенных средств в полном объёме с премией</li>
+            <li>отсутствие риска зависания товара на складе</li>
+            <li>разгрузку коммерческого отдела — часть партии не требует ваших продаж</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 СЛЕДУЮЩИЙ ШАГ + КОНТАКТЫ ================= -->
+<section class="tight" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Следующий шаг</h2></div>
+    <p class="sec-sub">Три действия, чтобы зафиксировать мощности и запустить программу.</p>
+
+    <div class="steps-3">
+      <div class="ns">
+        <div class="big">01</div>
+        <p>Согласовать график подачи сырья и стартовый объём партии.</p>
+      </div>
+      <div class="ns">
+        <div class="big">02</div>
+        <p>Передать текущий и планируемый объём с РЦ — рассчитаем график ввода площадок.</p>
+      </div>
+      <div class="ns">
+        <div class="big">03</div>
+        <p>Определить порядок взаиморасчётов и перейти к обсуждению выкупа.</p>
+      </div>
+    </div>
+
+    <div class="contacts">
+      <div class="ci">
+        <span>Ответственное лицо</span>
+        <div>Никита Михайлович</div>
+      </div>
+      <div class="ci">
+        <span>Телефон</span>
+        <a href="tel:+79253254458">+7 (925) 325-44-58</a>
+      </div>
+      <div class="ci">
+        <span>E-mail</span>
+        <a href="mailto:info@gdepallet.ru">info@gdepallet.ru</a>
+      </div>
+      <div class="ci">
+        <span>Адрес площадки</span>
+        <div>Трасса А-108, д. Дубнево, д. 1</div>
+      </div>
+      <div class="map-row">
+        <a href="https://yandex.ru/maps/-/CXsLBQIG" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Открыть площадку на Яндекс.Картах
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  «Где паллет» · коммерческое предложение · декабрь 2026<br>
+  Ставки указаны без НДС, если не указано иное. НДС 22%.
+</footer>
+
+</body>
+</html>
